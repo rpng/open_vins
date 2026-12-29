@@ -10,19 +10,19 @@
 [rosbags](https://gitlab.com/ternaris/rosbags) is the simplest utility which does not depend on ROS installs at all.
 ROS bag conversion is a hard problem since you need to have both ROS1 and ROS2 dependencies.
 This is what was used to generate the converted ROS2 bag files for standard datasets.
-To do a conversion of a bag file we can do the following:
+From the directory containing `V1_01_easy.bag`, run the following commands in a Python virtual environment.
+The destination directory `V1_01_easy` must not already exist.
 
 @code{.shell-session}
-pip3 install rosbags>=0.9.11
-rosbags-convert V1_01_easy.bag --dst <ros2_bag_folder>
+python3 -m pip install "rosbags>=0.10.11"
+rosbags-convert --src V1_01_easy.bag --dst V1_01_easy
 @endcode
 
 If you need to create a bag from images, then we recommend using the [Kalibr bagcreater](https://github.com/ethz-asl/kalibr/wiki/bag-format#bagcreater) utility.
-To convert a ROS2 bag recorded to a ROS1 bag one which can then be processed by Kalibr or a ROS1 codebase, the following can be run:
+To convert the result back to a ROS 1 bag for Kalibr, select the camera and IMU topics:
 
 @code{.shell-session}
-pip3 install rosbags>=0.9.12
-rosbags-convert <ros2_bag_folder> --dst calib_01.bag --exclude-topic <non_img_and_imu_topics>
+rosbags-convert --src V1_01_easy --dst calib_01.bag --include-topic /cam0/image_raw /cam1/image_raw /imu0
 @endcode
 
 
