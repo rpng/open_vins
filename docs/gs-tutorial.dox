@@ -6,23 +6,17 @@
 
 This guide assumes that you have already built the project successfully and are now ready to run the program on some datasets.
 If you have not compiled the program yet please follow the @ref gs-installing guide.
-The first that we will download is a dataset to run the program on.
-In this tutorial we will run on the [EuRoC MAV Dataset](https://projects.asl.ethz.ch/datasets/doku.php?id=kmavvisualinertialdatasets) @cite Burri2016IJRR which provides monochrome stereo images at 20Hz with a MEMS ADIS16448 IMU at 200Hz.
+In this tutorial we will run on the [EuRoC MAV Dataset](https://projects.asl.ethz.ch/datasets/euroc-mav/) @cite Burri2016IJRR which provides monochrome stereo images at 20Hz with a MEMS ADIS16448 IMU at 200Hz.
+
+Download the **Vicon Room 1** archive from the [ETH Research Collection](https://www.research-collection.ethz.ch/entities/researchdata/bcaf173e-5dac-484b-bc37-faf97a594f1f).
+Extract `vicon_room1/V1_01_easy/V1_01_easy.bag` and run the bag commands below from the directory containing the extracted file.
 
 @m_div{m-col-m-6 m-button m-primary}
-<a href="http://robotics.ethz.ch/~asl-datasets/ijrr_euroc_mav_dataset/vicon_room1/V1_01_easy/V1_01_easy.bag">
-@m_div{m-big}Download ROS 1 Bag@m_enddiv
-@m_div{m-small}Vicon Room 1 01 Easy @m_enddiv
+<a href="https://www.research-collection.ethz.ch/server/api/core/bitstreams/02ecda9a-298f-498b-970c-b7c44334d880/content">
+@m_div{m-big}Download Vicon Room 1@m_enddiv
+@m_div{m-small}ZIP archive (6.0 GB)@m_enddiv
 </a>
 @m_enddiv
-
-@m_div{m-col-m-6 m-button m-primary}
-<a href="https://drive.google.com/file/d/1LFrdiMU6UBjtFfXPHzjJ4L7iDIXcdhvh/view?usp=drive_link">
-@m_div{m-big}Download ROS 2 Bag@m_enddiv
-@m_div{m-small}Vicon Room 1 01 Easy @m_enddiv
-</a>
-@m_enddiv
-
 
 All configuration information for the system is exposed to the user in the configuration file, and can be overridden in the launch file.
 We will create a launch file that will launch our MSCKF estimation node and feed the ROS bag into the system.
@@ -147,9 +141,7 @@ ros2 launch ov_msckf subscribe.launch.py config:=euroc_mav
 
 We can then use the ROS2 rosbag file.
 First make sure you have installed the rosbag2 and all its backends.
-If you downloaded the bag above you should already have a valid bag format.
-Otherwise, you will need to convert it following @ref dev-ros1-to-ros2 .
-A "bag" is now defined by a db3 sqlite database and config yaml file in a folder.
+Convert `V1_01_easy.bag` to a ROS 2 bag directory named `V1_01_easy` using the @ref dev-ros1-to-ros2 .
 In another terminal we can run the following:
 
 @code{.shell-session}
